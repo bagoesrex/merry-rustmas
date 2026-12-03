@@ -1,0 +1,11 @@
+node_modules/
+out/
+.remotion/
+dist/
+build/
+whisper.cpp/
+*.mp3
+*.wav
+*.log
+.DS_Store
+Thumbs.db
