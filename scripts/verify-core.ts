@@ -9,6 +9,7 @@ import {
   OUTRO_SEC,
   TAIL_SEC,
   WIDTH,
+  computeSceneTimings,
   sec,
 } from "../src/timing";
 import { FONT_CODE_SIZE, FONT_CODE_LINE_HEIGHT, PALETTE } from "../src/theme";
@@ -48,5 +49,17 @@ assert.deepEqual(PALETTE, {
 
 assert.equal(FONT_CODE_SIZE, 30);
 assert.equal(FONT_CODE_LINE_HEIGHT, 1.55);
+
+for (const testFps of [90, 60]) {
+  const t = computeSceneTimings(testFps, 30, 1.5, 4);
+  assert.ok(t.totalFrames > 0);
+  assert.ok(t.lyricsStartFrame > 0);
+  assert.ok(t.audioStartFrame >= 0);
+  assert.equal(
+    t.lyricsStartFrame - t.audioStartFrame,
+    sec(1.5, testFps),
+    `Lead-in mismatch at fps=${testFps}`,
+  );
+}
 
 console.log("verify-core: all assertions passed");

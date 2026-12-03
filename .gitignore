@@ -5,6 +5,7 @@ out/
 dist/
 build/
 whisper.cpp/
+whisper-work/
 *.mp3
 *.wav
 *.log
