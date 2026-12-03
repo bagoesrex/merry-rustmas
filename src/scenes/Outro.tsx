@@ -188,59 +188,66 @@ export const Outro = ({
                       <div
                         style={{
                           display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          fontFamily: FONT_CODE,
-                          fontSize: 24,
-                          lineHeight: 1.32,
+                          justifyContent: "center",
                           marginTop: 6,
                         }}
                       >
-                        {treeRows.slice(0, visibleTreeRows).map((row, rIdx) => {
-                          const ornamentMap = new Map(
-                            row.ornaments.map((o) => [o.col, o.kind]),
-                          );
-                          return (
-                            <div key={rIdx} style={{ whiteSpace: "pre" }}>
-                              {Array.from(row.chars).map((ch, cIdx) => {
-                                const kind = ornamentMap.get(cIdx);
-                                if (kind) {
-                                  const glowColor = ORNAMENT_COLORS[kind];
-                                  // Combine bass-reactive energy with a slow deterministic twinkle so ornaments stay alive after audio tail fade
-                                  const phase = rIdx * 1.37 + cIdx * 0.73;
-                                  const shimmer = 0.5 + 0.5 * Math.sin(t * 3.2 + phase);
-                                  const combinedEnergy = Math.max(bassEnergy, shimmer * 0.38);
-                                  const intensity = 10 + combinedEnergy * 28;
+                        <div
+                          style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "flex-start",
+                            fontFamily: FONT_CODE,
+                            fontSize: 24,
+                            lineHeight: 1.32,
+                          }}
+                        >
+                          {treeRows.slice(0, visibleTreeRows).map((row, rIdx) => {
+                            const ornamentMap = new Map(
+                              row.ornaments.map((o) => [o.col, o.kind]),
+                            );
+                            return (
+                              <div key={rIdx} style={{ whiteSpace: "pre" }}>
+                                {Array.from(row.chars).map((ch, cIdx) => {
+                                  const kind = ornamentMap.get(cIdx);
+                                  if (kind) {
+                                    const glowColor = ORNAMENT_COLORS[kind];
+                                    // Combine bass-reactive energy with a slow deterministic twinkle so ornaments stay alive after audio tail fade
+                                    const phase = rIdx * 1.37 + cIdx * 0.73;
+                                    const shimmer = 0.5 + 0.5 * Math.sin(t * 3.2 + phase);
+                                    const combinedEnergy = Math.max(bassEnergy, shimmer * 0.38);
+                                    const intensity = 10 + combinedEnergy * 28;
+                                    return (
+                                      <span
+                                        key={cIdx}
+                                        style={{
+                                          color: glowColor,
+                                          fontWeight: 700,
+                                          textShadow: `0 0 ${intensity.toFixed(1)}px ${glowColor}`,
+                                        }}
+                                      >
+                                        {ch}
+                                      </span>
+                                    );
+                                  }
+                                  const isTrunk = ch === "|";
                                   return (
                                     <span
                                       key={cIdx}
                                       style={{
-                                        color: glowColor,
-                                        fontWeight: 700,
-                                        textShadow: `0 0 ${intensity.toFixed(1)}px ${glowColor}`,
+                                        color: isTrunk
+                                          ? PALETTE.number
+                                          : PALETTE.string,
                                       }}
                                     >
                                       {ch}
                                     </span>
                                   );
-                                }
-                                const isTrunk = ch === "|";
-                                return (
-                                  <span
-                                    key={cIdx}
-                                    style={{
-                                      color: isTrunk
-                                        ? PALETTE.number
-                                        : PALETTE.string,
-                                    }}
-                                  >
-                                    {ch}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          );
-                        })}
+                                })}
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     </div>
                   )}

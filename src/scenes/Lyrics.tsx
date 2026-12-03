@@ -1,7 +1,6 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { LineTiming } from "../../scripts/align-core";
 import type { HighlightedLine } from "../code/highlight";
-import { PROJECT_FILES } from "../code/snippets";
 import { Stage } from "../camera/Stage";
 import type { CameraKeyframe } from "../camera/spline";
 import {
@@ -129,16 +128,20 @@ export const LyricsScene = ({
         : 2.5
       : 0;
 
-  const treeEntries: TreeEntry[] = PROJECT_FILES.flatMap((f) => {
-    const parts = f.path.split("/");
-    const name = parts[parts.length - 1];
-    return {
-      id: f.path,
-      name,
-      depth: parts.length - 1,
-      kind: f.lang,
-    };
-  });
+  const treeEntries: TreeEntry[] = [
+    { id: "Cargo.toml", name: "Cargo.toml", depth: 0, kind: "toml" },
+    { id: "src", name: "src", depth: 0, kind: "folder", expanded: true },
+    { id: "src/scene", name: "scene", depth: 1, kind: "folder", expanded: true },
+    { id: "src/scene/mod.rs", name: "mod.rs", depth: 2, kind: "rust" },
+    { id: "src/scene/tree.rs", name: "tree.rs", depth: 2, kind: "rust" },
+    { id: "src/scene/snow.rs", name: "snow.rs", depth: 2, kind: "rust" },
+    { id: "src/lyrics", name: "lyrics", depth: 1, kind: "folder", expanded: true },
+    { id: "src/lyrics/mod.rs", name: "mod.rs", depth: 2, kind: "rust" },
+    { id: "src/lyrics/timeline.rs", name: "timeline.rs", depth: 2, kind: "rust" },
+    { id: "src/fx", name: "fx", depth: 1, kind: "folder", expanded: true },
+    { id: "src/fx/glow.rs", name: "glow.rs", depth: 2, kind: "rust" },
+    { id: "src/main.rs", name: "main.rs", depth: 1, kind: "rust" },
+  ];
 
   const tabs: EditorTab[] = FILE_ROTATION.slice(0, 5).map((p) => ({
     id: p,

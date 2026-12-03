@@ -54,12 +54,12 @@ export const buildCameraPath = (
 
   // Alternating legible poses across lyric lines (max <= 12 deg combined angle)
   const patterns: Array<Omit<CameraKeyframe, "t">> = [
-    { rotX: 3.2, rotY: -6.5, rotZ: -0.9, x: -16, y: 8, z: 120 },
-    { rotX: -4.0, rotY: 7.0, rotZ: 1.1, x: 22, y: -12, z: 165 },
-    { rotX: 5.0, rotY: -5.5, rotZ: -1.4, x: -24, y: 14, z: 70 },
-    { rotX: -3.2, rotY: 6.2, rotZ: 0.8, x: 18, y: -10, z: 180 },
-    { rotX: 4.5, rotY: -7.5, rotZ: -1.2, x: -28, y: 6, z: 85 },
-    { rotX: -4.8, rotY: 5.0, rotZ: 1.3, x: 14, y: -14, z: 145 },
+    { rotX: 3.2, rotY: -6.5, rotZ: -0.9, x: -16, y: 8, z: 50 },
+    { rotX: -4.0, rotY: 7.0, rotZ: 1.1, x: 20, y: -10, z: 85 },
+    { rotX: 5.0, rotY: -5.5, rotZ: -1.4, x: -20, y: 12, z: 20 },
+    { rotX: -3.2, rotY: 6.2, rotZ: 0.8, x: 16, y: -8, z: 95 },
+    { rotX: 4.5, rotY: -7.5, rotZ: -1.2, x: -22, y: 6, z: 35 },
+    { rotX: -4.8, rotY: 5.0, rotZ: 1.3, x: 14, y: -12, z: 75 },
   ];
 
   lines.forEach((line, idx) => {

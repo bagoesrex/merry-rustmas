@@ -27,7 +27,7 @@ export const Floating3DTreatment = ({
         alignItems: "center",
         justifyContent: "center",
         gap: 14,
-        padding: "0 140px",
+        padding: "0 90px",
         fontFamily: FONT_DISPLAY,
         textAlign: "center",
       }}
@@ -37,9 +37,10 @@ export const Floating3DTreatment = ({
           key={rIdx}
           style={{
             display: "flex",
-            flexWrap: "wrap",
+            flexWrap: "nowrap",
             justifyContent: "center",
-            gap: "0.32em",
+            alignItems: "baseline",
+            columnGap: 26,
           }}
         >
           {rowWords.map((_, wIdx) => {
@@ -64,22 +65,22 @@ export const Floating3DTreatment = ({
               <span
                 key={`${rIdx}-${wIdx}`}
                 style={{
-                  fontSize: 78,
+                  fontSize: 70,
                   fontWeight: 700,
-                  letterSpacing: "-0.025em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 1.12,
+                  whiteSpace: "nowrap",
                   color:
                     phase === "active"
                       ? "#FFFFFF"
                       : phase === "past"
-                        ? "#D8DEE9"
-                        : "rgba(171, 178, 191, 0.35)",
-                  opacity: phase === "upcoming" ? 0.35 : 1,
+                        ? "#E5E9F0"
+                        : "rgba(216, 222, 233, 0.55)",
                   transform: `translateY(${translateY}px) scale(${scale})`,
                   textShadow:
                     phase === "active"
                       ? `0 0 32px rgba(255, 209, 115, 0.75), 0 8px 30px rgba(0,0,0,0.85)`
-                      : "0 8px 24px rgba(0,0,0,0.75)",
+                      : "0 6px 22px rgba(0,0,0,0.85)",
                 }}
               >
                 {word.text}

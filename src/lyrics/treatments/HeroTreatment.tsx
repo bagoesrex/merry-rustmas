@@ -42,7 +42,7 @@ export const HeroTreatment = ({
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: `rgba(18, 20, 25, ${backdropFade})`,
-        padding: "0 120px",
+        padding: "0 80px",
       }}
     >
       <Particles
@@ -74,7 +74,7 @@ export const HeroTreatment = ({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 12,
+          gap: 14,
           fontFamily: FONT_DISPLAY,
           textAlign: "center",
         }}
@@ -84,9 +84,10 @@ export const HeroTreatment = ({
             key={rIdx}
             style={{
               display: "flex",
-              flexWrap: "wrap",
+              flexWrap: "nowrap",
               justifyContent: "center",
-              gap: "0.3em",
+              alignItems: "baseline",
+              columnGap: 28,
             }}
           >
             {rowWords.map((_, wIdx) => {
@@ -112,16 +113,17 @@ export const HeroTreatment = ({
                     ? isTitleAccent
                       ? PALETTE.gold
                       : "#FFFFFF"
-                    : "rgba(255, 255, 255, 0.25)";
+                    : "rgba(230, 234, 242, 0.42)";
 
               return (
                 <span
                   key={`${rIdx}-${wIdx}`}
                   style={{
-                    fontSize: 102,
+                    fontSize: 94,
                     fontWeight: 700,
-                    letterSpacing: "-0.03em",
-                    lineHeight: 1.06,
+                    letterSpacing: "-0.025em",
+                    lineHeight: 1.08,
+                    whiteSpace: "nowrap",
                     color,
                     transform: `translateY(${interpolate(prog, [0, 1], [34, 0])}px) scale(${phase === "active" ? 1.07 + bassEnergy * 0.05 : 1})`,
                     textShadow:

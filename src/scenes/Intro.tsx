@@ -1,4 +1,4 @@
-import { Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { HighlightedLine } from "../code/highlight";
 import { Stage } from "../camera/Stage";
 import type { CameraKeyframe } from "../camera/spline";
@@ -185,15 +185,13 @@ export const Intro = ({
               </div>
             </div>
 
-            <Sequence from={0}>
-              <Terminal
-                openProgress={terminalSpring}
-                targetHeight={250}
-                command={terminalCmd}
-                lines={terminalLines}
-                showCursor={t < 5.65}
-              />
-            </Sequence>
+            <Terminal
+              openProgress={terminalSpring}
+              targetHeight={250}
+              command={terminalCmd}
+              lines={terminalLines}
+              showCursor={t < 5.65}
+            />
 
             <StatusBar line={cursor.line} col={cursor.col} />
           </EditorWindow>
