@@ -26,13 +26,12 @@ const OVERRIDES_PATH = path.join(ROOT, "src", "data", "lyrics-overrides.json");
 const CLIP_JSON_PATH = path.join(ROOT, "src", "data", "clip.json");
 const TIMING_JSON_PATH = path.join(ROOT, "src", "data", "lyrics-timing.json");
 
-const findLowEnergyCutPoint = (
+const sampleRmsBuckets = (
   mp3Path: string,
   searchStartSec: number,
   searchEndSec: number,
-): number => {
-  // Decode target window to 8kHz mono PCM s16le via ffmpeg and pick lowest RMS 50ms bucket
-  const span = Math.max(0.5, searchEndSec - searchStartSec);
+): Array<{ t: number; rms: number }> => {
+  const span = Math.max(0.25, searchEndSec - searchStartSec);
   const pcm = execFileSync(
     "ffmpeg",
     [
@@ -58,8 +57,7 @@ const findLowEnergyCutPoint = (
   const sampleRate = 8000;
   const bucketSamples = 400; // 50ms
   const totalSamples = Math.floor(pcm.length / 2);
-  let bestBucket = Math.floor((totalSamples / bucketSamples) * 0.5);
-  let bestEnergy = Infinity;
+  const out: Array<{ t: number; rms: number }> = [];
 
   for (
     let start = 0;
@@ -71,14 +69,29 @@ const findLowEnergyCutPoint = (
       const s = pcm.readInt16LE((start + i) * 2) / 32768;
       sumSq += s * s;
     }
-    const rms = sumSq / bucketSamples;
-    if (rms < bestEnergy) {
-      bestEnergy = rms;
-      bestBucket = start / bucketSamples;
+    out.push({
+      t: Number((searchStartSec + start / sampleRate).toFixed(3)),
+      rms: Number(Math.sqrt(sumSq / bucketSamples).toFixed(4)),
+    });
+  }
+  return out;
+};
+
+const findLowEnergyCutPoint = (
+  mp3Path: string,
+  searchStartSec: number,
+  searchEndSec: number,
+): number => {
+  const buckets = sampleRmsBuckets(mp3Path, searchStartSec, searchEndSec);
+  let best = buckets[Math.floor(buckets.length / 2)]?.t ?? searchStartSec;
+  let bestRms = Infinity;
+  for (const b of buckets) {
+    if (b.rms < bestRms) {
+      bestRms = b.rms;
+      best = b.t;
     }
   }
-
-  return Number((searchStartSec + (bestBucket * bucketSamples) / sampleRate).toFixed(3));
+  return best;
 };
 
 function main() {
@@ -104,40 +117,62 @@ function main() {
 
   // Check if any previous vocal segment falls inside [firstStart - LEAD_IN_SEC, firstStart - 0.15]
   let leadIn = LEAD_IN_SEC;
+  let nextVocalStart: number | null = null;
   if (fs.existsSync(TRANSCRIPT_CACHE_PATH)) {
     const tr = JSON.parse(fs.readFileSync(TRANSCRIPT_CACHE_PATH, "utf8")) as {
-      transcription: Array<{ offsets: { from: number; to: number }; text: string }>;
+      transcription: Array<{
+        offsets: { from: number; to: number };
+        text: string;
+      }>;
     };
-    const prevSegs = tr.transcription
+    const segs = tr.transcription
       .map((s) => ({
         start: s.offsets.from / 1000,
         end: s.offsets.to / 1000,
         text: s.text.trim(),
       }))
-      .filter(
-        (s) =>
-          s.text.length > 0 &&
-          !s.text.startsWith("[") &&
-          s.end < firstStart - 0.1 &&
-          s.end > firstStart - LEAD_IN_SEC,
-      );
+      .filter((s) => s.text.length > 0 && !s.text.startsWith("["));
+
+    const prevSegs = segs.filter(
+      (s) => s.end < firstStart - 0.1 && s.end > firstStart - LEAD_IN_SEC,
+    );
     if (prevSegs.length > 0) {
       const latestPrevEnd = Math.max(...prevSegs.map((s) => s.end));
-      const safeLead = Math.max(0.25, firstStart - (latestPrevEnd + 0.08));
-      leadIn = Number(Math.min(LEAD_IN_SEC, safeLead).toFixed(3));
+      const valley = findLowEnergyCutPoint(
+        FULL_MP3_PATH,
+        Math.max(0, latestPrevEnd - 0.15),
+        Math.max(latestPrevEnd + 0.05, firstStart - 0.05),
+      );
+      leadIn = Number(Math.max(0.25, Math.min(LEAD_IN_SEC, firstStart - valley)).toFixed(3));
+    }
+
+    const afterSegs = segs.filter((s) => s.start >= lastEnd - 0.05);
+    if (afterSegs.length > 0) {
+      nextVocalStart = afterSegs[0].start;
     }
   }
 
   const clipStart = Number(Math.max(0, firstStart - leadIn).toFixed(3));
   const idealEnd = lastEnd + TAIL_SEC;
+  // Allow enough room for the final word ("call") to decay cleanly without pulling in the next verse
+  const maxAllowedEnd =
+    nextVocalStart !== null && nextVocalStart < idealEnd
+      ? Math.max(lastEnd + 1.25, nextVocalStart + 1.15)
+      : idealEnd + 1.2;
+  const minSearchEnd =
+    nextVocalStart !== null && nextVocalStart < idealEnd
+      ? lastEnd + 0.65
+      : Math.max(lastEnd + 2.5, idealEnd - 1.2);
   const clipEnd = findLowEnergyCutPoint(
     FULL_MP3_PATH,
-    Math.max(lastEnd + 2.5, idealEnd - 1.2),
-    idealEnd + 1.2,
+    minSearchEnd,
+    maxAllowedEnd,
   );
   const tail = Number(Math.max(0.5, clipEnd - lastEnd).toFixed(3));
   const durationSec = Number((clipEnd - clipStart).toFixed(3));
-  const fadeOutStart = Math.max(0.4, durationSec - 1.5);
+  const fadeInDuration = Math.min(0.4, Math.max(0.15, leadIn * 0.85));
+  const fadeOutDuration = Math.min(1.5, Math.max(0.45, tail - 0.2));
+  const fadeOutStart = Math.max(fadeInDuration + 0.1, durationSec - fadeOutDuration);
 
   console.log(
     `Cutting clip: ${clipStart.toFixed(2)}s -> ${clipEnd.toFixed(2)}s (duration=${durationSec.toFixed(2)}s, leadIn=${leadIn.toFixed(2)}s, tail=${tail.toFixed(2)}s)`,
@@ -155,7 +190,7 @@ function main() {
       FULL_MP3_PATH,
       "-vn",
       "-af",
-      `afade=t=in:st=0:d=0.4,afade=t=out:st=${fadeOutStart.toFixed(3)}:d=1.5`,
+      `afade=t=in:st=0:d=${fadeInDuration.toFixed(3)},afade=t=out:st=${fadeOutStart.toFixed(3)}:d=${fadeOutDuration.toFixed(3)}`,
       "-c:a",
       "libmp3lame",
       "-b:a",

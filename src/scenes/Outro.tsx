@@ -206,14 +206,18 @@ export const Outro = ({
                                 const kind = ornamentMap.get(cIdx);
                                 if (kind) {
                                   const glowColor = ORNAMENT_COLORS[kind];
-                                  const intensity = 10 + bassEnergy * 28;
+                                  // Combine bass-reactive energy with a slow deterministic twinkle so ornaments stay alive after audio tail fade
+                                  const phase = rIdx * 1.37 + cIdx * 0.73;
+                                  const shimmer = 0.5 + 0.5 * Math.sin(t * 3.2 + phase);
+                                  const combinedEnergy = Math.max(bassEnergy, shimmer * 0.38);
+                                  const intensity = 10 + combinedEnergy * 28;
                                   return (
                                     <span
                                       key={cIdx}
                                       style={{
                                         color: glowColor,
                                         fontWeight: 700,
-                                        textShadow: `0 0 ${intensity}px ${glowColor}`,
+                                        textShadow: `0 0 ${intensity.toFixed(1)}px ${glowColor}`,
                                       }}
                                     >
                                       {ch}

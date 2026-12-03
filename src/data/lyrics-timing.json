@@ -1,3 +1,493 @@
 {
-  "lines": []
+  "lines": [
+    {
+      "index": 0,
+      "text": "Oh, golden boy, don't act like you were kind",
+      "start": 0.42,
+      "end": 4.52,
+      "confidence": 0.917,
+      "words": [
+        {
+          "text": "Oh,",
+          "start": 0.42,
+          "end": 0.5
+        },
+        {
+          "text": "golden",
+          "start": 1.02,
+          "end": 1.48
+        },
+        {
+          "text": "boy,",
+          "start": 1.72,
+          "end": 2
+        },
+        {
+          "text": "don't",
+          "start": 2.26,
+          "end": 2.51
+        },
+        {
+          "text": "act",
+          "start": 3.02,
+          "end": 3.1
+        },
+        {
+          "text": "like",
+          "start": 3.34,
+          "end": 3.44
+        },
+        {
+          "text": "you",
+          "start": 3.54,
+          "end": 3.75
+        },
+        {
+          "text": "were",
+          "start": 3.56,
+          "end": 4.06
+        },
+        {
+          "text": "kind",
+          "start": 4.06,
+          "end": 4.52
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "text": "You were mine, but you were awful every time",
+      "start": 5.76,
+      "end": 8.62,
+      "confidence": 0.806,
+      "words": [
+        {
+          "text": "You",
+          "start": 5.76,
+          "end": 5.84
+        },
+        {
+          "text": "were",
+          "start": 5.84,
+          "end": 6.4
+        },
+        {
+          "text": "mine,",
+          "start": 6.4,
+          "end": 6.48
+        },
+        {
+          "text": "but",
+          "start": 6.6,
+          "end": 6.79
+        },
+        {
+          "text": "you",
+          "start": 6.8,
+          "end": 7.06
+        },
+        {
+          "text": "were",
+          "start": 6.86,
+          "end": 7.33
+        },
+        {
+          "text": "awful",
+          "start": 7.44,
+          "end": 7.78
+        },
+        {
+          "text": "every",
+          "start": 7.84,
+          "end": 8.23
+        },
+        {
+          "text": "time",
+          "start": 8.32,
+          "end": 8.62
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "text": "So don't tell them what you told me",
+      "start": 9,
+      "end": 10.9,
+      "confidence": 0.969,
+      "words": [
+        {
+          "text": "So",
+          "start": 9,
+          "end": 9.08
+        },
+        {
+          "text": "don't",
+          "start": 9.22,
+          "end": 9.3
+        },
+        {
+          "text": "tell",
+          "start": 9.5,
+          "end": 9.58
+        },
+        {
+          "text": "them",
+          "start": 9.72,
+          "end": 9.82
+        },
+        {
+          "text": "what",
+          "start": 9.9,
+          "end": 10.14
+        },
+        {
+          "text": "you",
+          "start": 10.1,
+          "end": 10.38
+        },
+        {
+          "text": "told",
+          "start": 10.4,
+          "end": 10.7
+        },
+        {
+          "text": "me",
+          "start": 10.74,
+          "end": 10.9
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "text": "Don't hold me like you know me",
+      "start": 11.06,
+      "end": 13.32,
+      "confidence": 0.964,
+      "words": [
+        {
+          "text": "Don't",
+          "start": 11.06,
+          "end": 11.2
+        },
+        {
+          "text": "hold",
+          "start": 11.58,
+          "end": 11.8
+        },
+        {
+          "text": "me",
+          "start": 11.84,
+          "end": 12
+        },
+        {
+          "text": "like",
+          "start": 12.12,
+          "end": 12.4
+        },
+        {
+          "text": "you",
+          "start": 12.24,
+          "end": 12.7
+        },
+        {
+          "text": "know",
+          "start": 12.46,
+          "end": 13.1
+        },
+        {
+          "text": "me",
+          "start": 12.76,
+          "end": 13.32
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "text": "I would rather burn forever",
+      "start": 14.22,
+      "end": 16.68,
+      "confidence": 0.7,
+      "words": [
+        {
+          "text": "I",
+          "start": 14.22,
+          "end": 14.3
+        },
+        {
+          "text": "would",
+          "start": 14.3,
+          "end": 14.84
+        },
+        {
+          "text": "rather",
+          "start": 14.84,
+          "end": 14.92
+        },
+        {
+          "text": "burn",
+          "start": 15.5,
+          "end": 15.58
+        },
+        {
+          "text": "forever",
+          "start": 16.3,
+          "end": 16.68
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "text": "But you should know that I died slow",
+      "start": 17.7,
+      "end": 21.44,
+      "confidence": 0.969,
+      "words": [
+        {
+          "text": "But",
+          "start": 17.7,
+          "end": 17.78
+        },
+        {
+          "text": "you",
+          "start": 17.88,
+          "end": 17.96
+        },
+        {
+          "text": "should",
+          "start": 18.38,
+          "end": 18.59
+        },
+        {
+          "text": "know",
+          "start": 18.76,
+          "end": 19.24
+        },
+        {
+          "text": "that",
+          "start": 19.66,
+          "end": 19.97
+        },
+        {
+          "text": "I",
+          "start": 20.12,
+          "end": 20.2
+        },
+        {
+          "text": "died",
+          "start": 20.5,
+          "end": 20.69
+        },
+        {
+          "text": "slow",
+          "start": 20.96,
+          "end": 21.44
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Running through the halls of your haunted home",
+      "start": 22.32,
+      "end": 25.66,
+      "confidence": 1,
+      "words": [
+        {
+          "text": "Running",
+          "start": 22.32,
+          "end": 22.4
+        },
+        {
+          "text": "through",
+          "start": 22.76,
+          "end": 22.94
+        },
+        {
+          "text": "the",
+          "start": 23.08,
+          "end": 23.26
+        },
+        {
+          "text": "halls",
+          "start": 23.54,
+          "end": 23.8
+        },
+        {
+          "text": "of",
+          "start": 23.88,
+          "end": 24.01
+        },
+        {
+          "text": "your",
+          "start": 24.16,
+          "end": 24.44
+        },
+        {
+          "text": "haunted",
+          "start": 24.66,
+          "end": 25.19
+        },
+        {
+          "text": "home",
+          "start": 25.32,
+          "end": 25.66
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "text": "And the toughest part is that we both know",
+      "start": 26.2,
+      "end": 29.92,
+      "confidence": 1,
+      "words": [
+        {
+          "text": "And",
+          "start": 26.2,
+          "end": 26.28
+        },
+        {
+          "text": "the",
+          "start": 26.36,
+          "end": 26.44
+        },
+        {
+          "text": "toughest",
+          "start": 26.76,
+          "end": 27.4
+        },
+        {
+          "text": "part",
+          "start": 27.4,
+          "end": 27.9
+        },
+        {
+          "text": "is",
+          "start": 28.16,
+          "end": 28.24
+        },
+        {
+          "text": "that",
+          "start": 28.44,
+          "end": 28.65
+        },
+        {
+          "text": "we",
+          "start": 28.64,
+          "end": 28.9
+        },
+        {
+          "text": "both",
+          "start": 29.02,
+          "end": 29.4
+        },
+        {
+          "text": "know",
+          "start": 29.56,
+          "end": 29.92
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "text": "What happened to you",
+      "start": 30.36,
+      "end": 32.04,
+      "confidence": 1,
+      "words": [
+        {
+          "text": "What",
+          "start": 30.36,
+          "end": 30.44
+        },
+        {
+          "text": "happened",
+          "start": 30.92,
+          "end": 31.39
+        },
+        {
+          "text": "to",
+          "start": 31.36,
+          "end": 31.65
+        },
+        {
+          "text": "you",
+          "start": 31.8,
+          "end": 32.04
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "text": "Why you're out on your own",
+      "start": 32.52,
+      "end": 34.46,
+      "confidence": 0.933,
+      "words": [
+        {
+          "text": "Why",
+          "start": 32.52,
+          "end": 32.6
+        },
+        {
+          "text": "you're",
+          "start": 32.88,
+          "end": 32.96
+        },
+        {
+          "text": "out",
+          "start": 33.12,
+          "end": 33.4
+        },
+        {
+          "text": "on",
+          "start": 33.36,
+          "end": 33.63
+        },
+        {
+          "text": "your",
+          "start": 33.6,
+          "end": 34.09
+        },
+        {
+          "text": "own",
+          "start": 34.18,
+          "end": 34.46
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "text": "Merry Christmas, please don't call",
+      "start": 35.46,
+      "end": 38.56,
+      "confidence": 0.95,
+      "words": [
+        {
+          "text": "Merry",
+          "start": 35.46,
+          "end": 35.72
+        },
+        {
+          "text": "Christmas,",
+          "start": 36.22,
+          "end": 36.6
+        },
+        {
+          "text": "please",
+          "start": 37.3,
+          "end": 37.38
+        },
+        {
+          "text": "don't",
+          "start": 37.68,
+          "end": 37.77
+        },
+        {
+          "text": "call",
+          "start": 38.1,
+          "end": 38.56
+        }
+      ]
+    }
+  ]
 }
